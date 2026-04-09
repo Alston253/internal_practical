@@ -1,0 +1,123 @@
+----------------------------------------
+Q1. List all data from the DEPOSIT table.
+----------------------------------------
+SELECT * FROM DEPOSIT;
+
+----------------------------------------
+Q2. Display the account number and amount of all depositors.
+----------------------------------------
+SELECT ACTNO, AMOUNT FROM DEPOSIT;
+
+----------------------------------------
+Q3. Display names of all customers from the CUSTOMERS table who live in Bombay.
+----------------------------------------
+SELECT CNAME FROM CUSTOMERS
+WHERE CITY = 'BOMBAY';
+
+----------------------------------------
+Q4. Display all items from item_master where price is more than Rs. 500.
+----------------------------------------
+SELECT * FROM item_master
+WHERE PRICE > 500;
+
+----------------------------------------
+Q5. Display distinct city values from the Cust_master table.
+----------------------------------------
+SELECT DISTINCT CITY FROM Cust_master;
+
+----------------------------------------
+Q6. Display the name of depositors having amount greater than Rs. 4000.
+----------------------------------------
+SELECT CNAME FROM DEPOSIT
+WHERE AMOUNT > 4000;
+
+----------------------------------------
+Q7. Display all employees whose name starts with letter 'A'.
+----------------------------------------
+SELECT * FROM EMPLOYEE
+WHERE EMP_NAME LIKE 'A%';
+
+----------------------------------------
+Q8. Display name and salary of employees whose department number is 20 (with alias).
+----------------------------------------
+SELECT EMP_NAME AS NAME, EMP_SAL
+FROM EMPLOYEE
+WHERE DEPT_NO = 20;
+
+----------------------------------------
+Q9. Display all jobs where minimum salary is greater than 4000.
+----------------------------------------
+SELECT * FROM JOB
+WHERE MIN_SAL > 4000;
+
+----------------------------------------
+Q10. Display account number and amount of customers who opened account between given dates.
+----------------------------------------
+SELECT A_NO, AMOUNT
+FROM DEPOSIT
+WHERE DATE BETWEEN '01-JAN-06' AND '25-JUL-06';
+
+----------------------------------------
+Q11(a). Change quality from 'Good' to 'Verygood'.
+----------------------------------------
+UPDATE item_master
+SET QUALITY = 'Verygood'
+WHERE QUALITY = 'Good';
+
+----------------------------------------
+Q11(b). Delete item having price Rs. 50.
+----------------------------------------
+DELETE FROM item_master
+WHERE PRICE = 50;
+
+----------------------------------------
+Q12(a). Change Address1 of 'Priya' from 'Ring Road' to 'CG Road'.
+----------------------------------------
+UPDATE Cust_master
+SET ADDRESS1 = 'CG Road'
+WHERE CUST_NAME = 'Priya';
+
+----------------------------------------
+Q12(b). Delete customer having phone number '7898452034'.
+----------------------------------------
+DELETE FROM Cust_master
+WHERE PH_NO = '7898452034';
+
+----------------------------------------
+Q13(a). Change city of 'Sandip' from 'Pune' to 'Kolkata'.
+----------------------------------------
+UPDATE Person
+SET CITY = 'Kolkata'
+WHERE FNAME = 'Sandip';
+
+----------------------------------------
+Q13(b). Display all persons having salary more than 6000.
+----------------------------------------
+SELECT * FROM Person
+WHERE SALARY > 6000;
+-- 13 (a)
+UPDATE PERSON
+SET CITY = 'Kolkata'
+WHERE FNAME = 'Sandip';
+
+-- 13 (b)
+SELECT * 
+FROM PERSON
+WHERE SALARY > 6000;
+
+-- 14 (a)
+SELECT * 
+FROM BANK_BRANCH
+ORDER BY BRANCH_NAME;
+
+-- 14 (b)
+SELECT BRANCH_NAME, BRANCH_ADDRESS, BRANCH_CITY 
+FROM BANK_BRANCH;
+
+-- 15 (a)
+SELECT SUM(AMOUNT) AS TOTAL_DEPOSIT 
+FROM DEPOSIT;
+
+-- 15 (b)
+SELECT COUNT(*) AS TOTAL_CUSTOMERS 
+FROM CUSTOMERS;
